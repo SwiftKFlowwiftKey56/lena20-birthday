@@ -15,7 +15,6 @@
   --hg:#c0564a;
   --mr:#4a6c72;
   --tw:#6b5b8a;
-  --meme:#2b2b2b;
 }
 *{box-sizing:border-box}
 body,html{margin:0;padding:0;font-family:'Jost',sans-serif;color:var(--text-main);overflow-x:hidden;scroll-behavior:smooth}
@@ -50,6 +49,12 @@ body,html{margin:0;padding:0;font-family:'Jost',sans-serif;color:var(--text-main
 .polaroid img{width:100%;height:240px;object-fit:cover;display:block;border-radius:2px}
 .polaroid-caption{font-family:'Cormorant Garamond',serif;font-style:italic;text-align:center;margin-top:12px;color:var(--text-accent);font-size:1.05rem}
 
+/* ===== РЕАКЦИИ ===== */
+.reactions{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.react-btn{border:none;background:#f3efef;border-radius:20px;padding:4px 8px;font-size:1rem;cursor:pointer;transition:all .2s;line-height:1}
+.react-btn:hover{transform:scale(1.2)}
+.react-btn.active{background:linear-gradient(135deg,#dcb5b8,#b5c4b1);transform:scale(1.15);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+
 /* ===== СТЕНА ОТСЫЛОК ===== */
 .filter-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
 .chip{border:1.5px solid var(--text-accent);background:transparent;color:var(--text-accent);border-radius:30px;padding:7px 16px;font-family:'Jost';font-size:.9rem;cursor:pointer;transition:all .25s}
@@ -59,27 +64,19 @@ body,html{margin:0;padding:0;font-family:'Jost',sans-serif;color:var(--text-main
 .note:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.16)}
 .note.hidden{display:none}
 .note-quote{background:#fffdf7}
-.note-quote .q{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;line-height:1.4;margin:0}
-.note-meme{background:var(--meme);color:#fff;text-align:center;text-transform:uppercase;font-weight:800;font-family:'Jost';letter-spacing:.5px}
-.note-meme .m-top{font-size:1.1rem;margin:0 0 10px}
-.note-meme .m-bottom{font-size:1.1rem;margin:0}
-.note-clip{background:linear-gradient(135deg,#3a3f4a,#5a6358);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:160px;cursor:pointer}
-.play-btn{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--text-main);margin-bottom:10px}
-.note-clip .clip-label{font-size:.95rem;opacity:.9}
-.tag{display:inline-block;margin-top:12px;font-size:.72rem;padding:3px 9px;border-radius:20px;color:#fff;letter-spacing:.5px}
+.note-quote .q{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;line-height:1.4;margin:0 0 12px}
+.tag{display:inline-block;font-size:.72rem;padding:3px 9px;border-radius:20px;color:#fff;letter-spacing:.5px}
 .tag-hg{background:var(--hg)}
 .tag-mr{background:var(--mr)}
 .tag-tw{background:var(--tw)}
-.tag-meme{background:var(--meme)}
 
 /* ===== ЛАЙТБОКС ===== */
 .lightbox{display:none;position:fixed;inset:0;background:rgba(90,99,88,.92);backdrop-filter:blur(8px);z-index:100;justify-content:center;align-items:center;padding:20px}
 .lightbox.active{display:flex}
 .lightbox img{max-width:90%;max-height:82vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.lightbox iframe{width:min(90%,860px);aspect-ratio:16/9;border:none;border-radius:12px;background:#000}
 .lightbox-close{position:absolute;top:22px;right:32px;font-size:2.4rem;color:#fff;cursor:pointer;background:none;border:none}
 
-/* ===== МОБИЛЬНАЯ ВЕРСИЯ: СВАЙП ===== */
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ: СВАЙП + ЗАЦИКЛЕННОСТЬ ===== */
 @media (max-width:768px){
   .intro-title{font-size:2.5rem}
   .main-title{font-size:3rem}
@@ -120,20 +117,19 @@ body,html{margin:0;padding:0;font-family:'Jost',sans-serif;color:var(--text-main
   <!-- ГАЛЕРЕЯ 20 ФОТО -->
   <section class="section">
     <h2 class="section-title">Наши моменты</h2>
-    <p class="section-subtitle">листай в сторону →</p>
+    <p class="section-subtitle">листай в сторону → и ставь реакции</p>
     <div class="polaroid-grid" id="gallery"></div>
   </section>
 
   <!-- СТЕНА ОТСЫЛОК -->
   <section class="section">
     <h2 class="section-title">Твоя атмосфера</h2>
-    <p class="section-subtitle">отсылки, цитаты и мемы из любимых миров</p>
+    <p class="section-subtitle">цитаты из любимых миров</p>
     <div class="filter-chips">
       <button class="chip active" data-filter="all">Все</button>
-      <button class="chip" data-filter="hg">🔥 Голодные игры</button>
-      <button class="chip" data-filter="mr">🌀 Бегущий в лабиринте</button>
-      <button class="chip" data-filter="tw">🐺 Волчонок</button>
-      <button class="chip" data-filter="meme">😂 Мемы</button>
+      <button class="chip" data-filter="hg">Голодные игры</button>
+      <button class="chip" data-filter="mr">Бегущий в лабиринте</button>
+      <button class="chip" data-filter="tw">Волчонок</button>
     </div>
     <div class="wall" id="wall"></div>
   </section>
@@ -171,11 +167,18 @@ function updateCountdown(){
 setInterval(updateCountdown,1000);
 updateCountdown();
 
+// ===== АВТОЗАПУСК МУЗЫКИ =====
+var music=document.getElementById('bg-music');
+music.volume=0.5;
+music.play().catch(function(){
+  // Если браузер блокирует автозапуск, запускаем при первом клике
+  document.addEventListener('click',function(){
+    music.play().catch(function(){});
+  },{once:true});
+});
+
 // ===== ОТКРЫТИЕ ПОДАРКА =====
 document.getElementById('enter-btn').addEventListener('click',function(){
-  var music=document.getElementById('bg-music');
-  music.volume=0.5;
-  music.play().catch(function(){});
   document.getElementById('intro-screen').style.opacity="0";
   setTimeout(function(){
     document.getElementById('intro-screen').style.display="none";
@@ -185,7 +188,7 @@ document.getElementById('enter-btn').addEventListener('click',function(){
   },1000);
 });
 
-// ===== 20 ФОТО (меняй подписи!) =====
+// ===== 20 ФОТО С РЕАКЦИЯМИ =====
 var photos=[
   {c:"Твоя улыбка в тот день"},
   {c:"Наша первая прогулка"},
@@ -212,7 +215,7 @@ var gallery=document.getElementById('gallery');
 for(var i=0;i<photos.length;i++){
   var div=document.createElement('div');
   div.className='polaroid';
-  div.innerHTML='<img src="images/photo'+(i+1)+'.jpg" alt="Момент '+(i+1)+'"><div class="polaroid-caption">'+photos[i].c+'</div>';
+  div.innerHTML='<img src="images/photo'+(i+1)+'.jpg" alt="Момент '+(i+1)+'"><div class="polaroid-caption">'+photos[i].c+'</div><div class="reactions"><button class="react-btn" data-emoji="❤️">❤️</button><button class="react-btn" data-emoji="😂">😂</button><button class="react-btn" data-emoji="🥺">🥺</button><button class="react-btn" data-emoji="👍">👍</button></div>';
   div.addEventListener('click',function(src){
     return function(){
       document.getElementById('lightbox-content').innerHTML='<img src="'+src+'">';
@@ -222,34 +225,53 @@ for(var i=0;i<photos.length;i++){
   gallery.appendChild(div);
 }
 
-// ===== СТЕНА ОТСЫЛОК =====
+// ===== РЕАКЦИИ =====
+document.querySelectorAll('.reactions').forEach(function(row){
+  row.querySelectorAll('.react-btn').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var wasActive=this.classList.contains('active');
+      row.querySelectorAll('.react-btn').forEach(function(b){b.classList.remove('active');});
+      if(!wasActive){this.classList.add('active');}
+    });
+  });
+});
+
+// ===== ЗАЦИКЛЕННОСТЬ КАРУСЕЛИ НА МОБИЛЬНОМ =====
+var isMobile=window.innerWidth<=768;
+window.addEventListener('resize',function(){isMobile=window.innerWidth<=768;});
+
+function setupLoopCarousel(container){
+  if(!isMobile)return;
+  container.addEventListener('scroll',function(){
+    var scrollLeft=container.scrollLeft;
+    var scrollWidth=container.scrollWidth;
+    var clientWidth=container.clientWidth;
+    var maxScroll=scrollWidth-clientWidth;
+    if(scrollLeft>=maxScroll-5){
+      setTimeout(function(){container.scrollTo({left:0,behavior:'smooth'});},300);
+    }
+  });
+}
+setupLoopCarousel(document.getElementById('gallery'));
+setupLoopCarousel(document.getElementById('wall'));
+
+// ===== СТЕНА ОТСЫЛОК (ТОЛЬКО ЦИТАТЫ) =====
 var wallData=[
-  {t:"hg",type:"quote",q:"«Если мы горим — вы горите вместе с нами»",tag:"🔥 Голодные игры"},
-  {t:"hg",type:"quote",q:"«Настоящий или нет?» — «Просто настоящий»",tag:"🔥 Голодные игры"},
-  {t:"hg",type:"quote",q:"«Пусть удача будет на твоей стороне»",tag:"🔥 Голодные игры"},
-  {t:"hg",type:"quote",q:"«Для выживания важнее всего любовь и доверие»",tag:"🔥 Голодные игры"},
-  {t:"mr",type:"quote",q:"«Помни, кто ты»",tag:"🌀 Бегущий в лабиринте"},
-  {t:"mr",type:"quote",q:"«Мы всегда возвращаемся за своими»",tag:"🌀 Бегущий в лабиринте"},
-  {t:"mr",type:"quote",q:"«Лабиринт построили, чтобы испытать нас. Но мы сильнее»",tag:"🌀 Бегущий в лабиринте"},
-  {t:"tw",type:"quote",q:"«Стая — это не просто слово. Мы стая»",tag:"🐺 Волчонок"},
-  {t:"tw",type:"quote",q:"«Я не герой. Я просто хочу защитить своих»",tag:"🐺 Волчонок"},
-  {t:"tw",type:"quote",q:"«Ты не волк, потому что сломан. Ты волк, потому что целый»",tag:"🐺 Волчонок"},
-  {t:"meme",type:"meme",top:"WCKD — ПЛОХИЕ",bottom:"НО МЫ ВСЁ РАВНО СМОТРИМ",tag:"😂 Мемы"},
-  {t:"meme",type:"meme",top:"МОЯ СОЦИАЛЬНАЯ БАТАРЕЙКА",bottom:"КАК ДВЕРИ ЛАБИРИНТА НОЧЬЮ",tag:"😂 Мемы"},
-  {t:"meme",type:"meme",top:"Я В ПОНЕДЕЛЬНИК",bottom:"КАТНИСС НА АРЕНЕ",tag:"😂 Мемы"},
-  {t:"meme",type:"meme",top:"КОГДА ЗОВУТ ГУЛЯТЬ",bottom:"А Я УЖЕ В ПЛЕДЕ С ЧАЕМ",tag:"😂 Мемы"}
+  {t:"hg",q:"«Если мы горим — вы горите вместе с нами»",tag:"Голодные игры"},
+  {t:"hg",q:"«Пусть удача будет на твоей стороне»",tag:"Голодные игры"},
+  {t:"hg",q:"«Для выживания важнее всего любовь и доверие»",tag:"Голодные игры"},
+  {t:"mr",q:"«Помни, кто ты»",tag:"Бегущий в лабиринте"},
+  {t:"mr",q:"«Мы всегда возвращаемся за своими»",tag:"Бегущий в лабиринте"},
+  {t:"tw",q:"«Стая — это не просто слово. Мы стая»",tag:"Волчонок"}
 ];
 var wall=document.getElementById('wall');
 for(var j=0;j<wallData.length;j++){
   var n=wallData[j];
   var note=document.createElement('div');
-  note.className='note note-'+n.type;
+  note.className='note note-quote';
   note.setAttribute('data-cat',n.t);
-  if(n.type==='quote'){
-    note.innerHTML='<p class="q">'+n.q+'</p><span class="tag tag-'+n.t+'">'+n.tag+'</span>';
-  }else if(n.type==='meme'){
-    note.innerHTML='<p class="m-top">'+n.top+'</p><p class="m-bottom">'+n.bottom+'</p><span class="tag tag-meme">'+n.tag+'</span>';
-  }
+  note.innerHTML='<p class="q">'+n.q+'</p><span class="tag tag-'+n.t+'">'+n.tag+'</span>';
   wall.appendChild(note);
 }
 
