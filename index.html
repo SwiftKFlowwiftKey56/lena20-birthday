@@ -61,13 +61,6 @@ body{min-height:100vh}
 .clicker-phrase{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;color:var(--text-accent);margin-top:30px;min-height:60px;max-width:600px;opacity:0;transition:opacity .6s}
 .clicker-phrase.show{opacity:1}
 
-/* ЭКРАН РАССЛАБЛЕНИЯ */
-#screen-relax{background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.relax-circle{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(220,181,184,.6) 0%,rgba(181,196,177,.3) 100%);animation:breathe 4s ease-in-out infinite;margin-bottom:40px}
-@keyframes breathe{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.8);opacity:1}}
-.relax-text{font-family:'Cormorant Garamond',serif;font-size:2rem;font-style:italic;opacity:0;animation:fadeInText 2s ease forwards}
-.relax-subtext{font-size:1rem;opacity:0;margin-top:20px;animation:fadeInText 2s ease 1s forwards;color:rgba(255,255,255,.6)}
-@keyframes fadeInText{to{opacity:1}}
 
 /* ТИКТОК */
 #screen-tiktok{background:#000;color:#fff;padding:0;overflow:hidden}
@@ -180,12 +173,6 @@ body{min-height:100vh}
   <div class="clicker-phrase" id="clicker-phrase"></div>
 </div>
 
-<!-- ЭКРАН РАССЛАБЛЕНИЯ -->
-<div class="screen show-flex" id="screen-relax" style="display:none">
-  <div class="relax-circle"></div>
-  <div class="relax-text">Закрой глаза... сделай глубокий вдох...</div>
-  <div class="relax-subtext">расслабься. это только для тебя.</div>
-</div>
 
 <!-- ТИКТОК (8 видео) -->
 <div class="screen" id="screen-tiktok">
