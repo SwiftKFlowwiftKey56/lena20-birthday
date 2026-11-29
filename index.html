@@ -10,7 +10,6 @@
   --bg-green:#e3ebdf; --bg-pink:#f7e6e8;
   --text-main:#5a6358; --text-accent:#8a7376;
   --card-bg:rgba(255,255,255,.75);
-  --purple:#6b5b8a; --orange:#e8945a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{font-family:'Jost',sans-serif;color:var(--text-main);overflow-x:hidden}
@@ -82,6 +81,15 @@ body{min-height:100vh}
 .tiktok-video.linked{scroll-snap-align:none}
 .linked-badge{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 16px;border-radius:20px;font-size:.8rem;color:#fff;z-index:10}
 
+/* ===== 3D ASCII СЕРДЦЕ ===== */
+#screen-ascii{background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.heart-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh}
+#heart{font-family:'Courier New',monospace;font-size:11px;line-height:1.05;letter-spacing:1px;white-space:pre;text-align:center;transition:opacity 1s}
+.heart-caption{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;color:#fff;margin-top:30px;opacity:0;transition:opacity 2s}
+.heart-caption.visible{opacity:1}
+.heart-sub{font-size:.95rem;color:rgba(255,255,255,.55);margin-top:12px;opacity:0;transition:opacity 2s .5s}
+.heart-sub.visible{opacity:1}
+
 /* K-POP */
 #screen-kpop{background:linear-gradient(135deg,#6b5b8a,#9b8ab8);color:#fff}
 #screen-kpop .section-title{color:#fff}
@@ -128,6 +136,8 @@ body{min-height:100vh}
   .clicker-btn{width:180px;height:180px;font-size:1.4rem}.clicker-counter{font-size:6rem}
   .kpop-grid{grid-template-columns:repeat(2,1fr)}
   .fox-quote{padding:20px 25px}.fox-quote .text{font-size:1.3rem}
+  #heart{font-size:7px;letter-spacing:0}
+  .heart-caption{font-size:1.3rem}
 }
 </style>
 </head>
@@ -183,7 +193,17 @@ body{min-height:100vh}
     <div class="tiktok-video"><video src="videos/vid7.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
     <div class="tiktok-video linked"><video src="videos/vid8.mp4" loop playsinline muted></video><div class="linked-badge">часть 1 из 2</div><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
     <div class="tiktok-video linked"><video src="videos/vid9.mp4" loop playsinline muted></video><div class="linked-badge">часть 2 из 2 — финал 🤍</div><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
-    <div class="tiktok-end"><h2>Ты просмотрела весь тикток 🤍</h2><p>Но это ещё не всё...</p><button class="btn-next-section" id="to-kpop" style="margin-top:30px;background:linear-gradient(135deg,#dcb5b8,#b5c4b1);color:#fff">Дальше →</button></div>
+    <div class="tiktok-end"><h2>Ты просмотрела весь тикток 🤍</h2><p>Но это ещё не всё...</p><button class="btn-next-section" id="to-ascii" style="margin-top:30px;background:linear-gradient(135deg,#dcb5b8,#b5c4b1);color:#fff">Дальше →</button></div>
+  </div>
+</div>
+
+<!-- 3D ASCII СЕРДЦЕ -->
+<div class="screen show-flex" id="screen-ascii" style="display:none">
+  <div class="heart-wrap">
+    <pre id="heart"></pre>
+    <div class="heart-caption" id="heart-caption">и они жили долго и счастливо...</div>
+    <div class="heart-sub" id="heart-sub">как в твоей любимой истории 🤍</div>
+    <button class="btn-next-section" id="to-kpop" style="margin-top:30px;background:linear-gradient(135deg,#dcb5b8,#b5c4b1);color:#fff">Дальше →</button>
   </div>
 </div>
 
@@ -220,7 +240,7 @@ body{min-height:100vh}
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('show','show-flex');s.style.display='none';});
   var s=document.getElementById(id);
-  if(id==='screen-timer'||id==='screen-clicker'||id==='screen-final'){s.classList.add('show-flex');s.style.display='flex';}
+  if(id==='screen-timer'||id==='screen-clicker'||id==='screen-ascii'||id==='screen-final'){s.classList.add('show-flex');s.style.display='flex';}
   else{s.classList.add('show');s.style.display='block';}
   setTimeout(function(){s.style.opacity='1';},50);
   window.scrollTo(0,0);
@@ -276,7 +296,6 @@ clickerBtn.addEventListener('click',function(){
   if(clickCount===0){
     clickerBtn.innerText="✨";clickerBtn.disabled=true;
     var vol=0.5;var fade=setInterval(function(){vol-=0.05;if(vol<=0){vol=0;clearInterval(fade);music1.pause();}music1.volume=vol;},80);
-    // Сразу переход в тикток (без экрана расслабления)
     setTimeout(function(){
       document.getElementById('bg').style.background='#000';
       setTimeout(function(){showScreen('screen-tiktok');startTiktok();},800);
@@ -297,8 +316,150 @@ document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
   commentInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&this.value.trim()){var item=document.createElement('div');item.className='comment-item';item.innerText=this.value.trim();commentsList.appendChild(item);this.value='';}});
 });
 
-// После тиктока → сразу в K-pop (без ASCII)
+/* ============================================================
+   3D ASCII СЕРДЦЕ — правильное вращающееся сердце
+   ============================================================ */
+var heartRaf=null;
+function startHeart(){
+  stopHeart();
+  var pre=document.getElementById('heart');
+  var mobile=window.innerWidth<700;
+  var W=mobile?40:60;
+  var H=mobile?20:25;
+  var chars=" .:-=+*#%@";
+  
+  // Звёзды на фоне
+  var stars=[];
+  for(var s=0;s<30;s++){
+    stars.push({x:Math.floor(Math.random()*W),y:Math.floor(Math.random()*H)});
+  }
+  
+  var rot=0;
+  
+  // Правильное уравнение сердца Таубина
+  function heartF(x,y,z){
+    var a=x*x+y*y+z*z-1;
+    return a*a*a-x*x*y*y*y-z*z*y*y*y/10;
+  }
+  
+  // Направление света (нормализованное)
+  var Lx=0.3, Ly=0.5, Lz=-0.8;
+  var Ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz);
+  Lx/=Ll; Ly/=Ll; Lz/=Ll;
+  
+  function frame(){
+    rot+=0.03;
+    var ca=Math.cos(rot), sa=Math.sin(rot);
+    var pulse=1+0.05*Math.sin(rot*4); // пульсация
+    
+    var rows=[];
+    for(var j=0;j<H;j++){
+      var line="";
+      for(var i=0;i<W;i++){
+        // Проверяем, звезда ли это
+        var isStar=false;
+        for(var q=0;q<stars.length;q++){
+          if(stars[q].x===i&&stars[q].y===j){isStar=true;break;}
+        }
+        
+        if(isStar){
+          line+='<span style="color:rgba(255,255,255,.3)">·</span>';
+          continue;
+        }
+        
+        // Направление луча из камеры через пиксель
+        var fx=(i-W/2)/(W/2)*1.2;
+        var fy=(H/2-j)/(H/2)*1.0;
+        var fz=1.0;
+        
+        // Нормализуем
+        var fl=Math.sqrt(fx*fx+fy*fy+fz*fz);
+        fx/=fl; fy/=fl; fz/=fl;
+        
+        // Камера на расстоянии 2.5
+        var ox=0, oy=0, oz=-2.5;
+        var hit=false;
+        var hx=0, hy=0, hz=0;
+        
+        // Raymarching
+        var t=0;
+        for(var step=0;step<100;step++){
+          var px=ox+fx*t;
+          var py=oy+fy*t;
+          var pz=oz+fz*t;
+          
+          // Вращаем точку обратно (убираем вращение сердца)
+          var rx=px*ca+pz*sa;
+          var rz=-px*sa+pz*ca;
+          var ry=py;
+          
+          // Применяем пульсацию
+          rx/=pulse; ry/=pulse; rz/=pulse;
+          
+          var f=heartF(rx,ry,rz);
+          
+          if(f<0.001){
+            hit=true;
+            hx=rx; hy=ry; hz=rz;
+            break;
+          }
+          
+          t+=0.05;
+          if(t>5)break;
+        }
+        
+        if(!hit){
+          line+=' ';
+          continue;
+        }
+        
+        // Вычисляем нормаль через градиент
+        var e=0.01;
+        var gx=heartF(hx+e,hy,hz)-heartF(hx-e,hy,hz);
+        var gy=heartF(hx,hy+e,hz)-heartF(hx,hy-e,hz);
+        var gz=heartF(hx,hy,hz+e)-heartF(hx,hy,hz-e);
+        var gl=Math.sqrt(gx*gx+gy*gy+gz*gz)||1;
+        gx/=gl; gy/=gl; gz/=gl;
+        
+        // Вращаем нормаль вместе с сердцем
+        var nx=gx*ca-gz*sa;
+        var nz=gx*sa+gz*ca;
+        var ny=gy;
+        
+        // Освещение
+        var lum=nx*Lx+ny*Ly+nz*Lz;
+        if(lum<0)lum=0;
+        lum=lum*0.8+0.2;
+        
+        // Выбираем символ
+        var ci=Math.floor(lum*(chars.length-1));
+        if(ci<1)ci=1;
+        var ch=chars.charAt(ci);
+        
+        // Цвет по яркости (как в видео)
+        var col;
+        if(lum<0.25)col='rgb(180,60,60)';
+        else if(lum<0.45)col='rgb(100,100,180)';
+        else if(lum<0.65)col='rgb(80,160,110)';
+        else col='rgb(230,200,100)';
+        
+        line+='<span style="color:'+col+'">'+ch+'</span>';
+      }
+      rows.push(line);
+    }
+    pre.innerHTML=rows.join('\n');
+    heartRaf=requestAnimationFrame(frame);
+  }
+  
+  heartRaf=requestAnimationFrame(frame);
+  setTimeout(function(){document.getElementById('heart-caption').classList.add('visible');},2500);
+  setTimeout(function(){document.getElementById('heart-sub').classList.add('visible');},3500);
+}
+function stopHeart(){if(heartRaf){cancelAnimationFrame(heartRaf);heartRaf=null;}}
+
+// После сердца → K-pop
 document.getElementById('to-kpop').addEventListener('click',function(){
+  stopHeart();
   document.getElementById('bg').style.background='linear-gradient(135deg,#6b5b8a,#9b8ab8)';
   showScreen('screen-kpop');
   loadKpop();
