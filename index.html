@@ -81,14 +81,10 @@ body{min-height:100vh}
 .tiktok-video.linked{scroll-snap-align:none}
 .linked-badge{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 16px;border-radius:20px;font-size:.8rem;color:#fff;z-index:10}
 
-/* ПУЛЬСИРУЮЩЕЕ СЕРДЦЕ */
+/* ===== ПУЛЬСИРУЮЩЕЕ ASCII СЕРДЦЕ ===== */
 #screen-ascii{background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.heart-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh}
+.heart-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh}
 #heart{font-family:'Courier New',monospace;font-size:13px;line-height:1.05;letter-spacing:1px;white-space:pre;text-align:center;transition:opacity 1s}
-.heart-caption{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;color:#fff;margin-top:30px;opacity:0;transition:opacity 2s}
-.heart-caption.visible{opacity:1}
-.heart-sub{font-size:.95rem;color:rgba(255,255,255,.55);margin-top:12px;opacity:0;transition:opacity 2s .5s}
-.heart-sub.visible{opacity:1}
 
 /* K-POP */
 #screen-kpop{background:linear-gradient(135deg,#6b5b8a,#9b8ab8);color:#fff}
@@ -129,15 +125,14 @@ body{min-height:100vh}
 @media (max-width:768px){
   .intro-title{font-size:2.5rem}.main-title{font-size:3rem}.section-title{font-size:2.1rem}
   .time-box{min-width:70px;padding:15px}.time-number{font-size:2rem}
-  .polaroid-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:6px 5vw 30px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
-  .polaroid-grid>*{flex:0 0 90%;scroll-snap-align:center;max-width:none}
+  .polaroid-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:6px 3vw 30px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+  .polaroid-grid>*{flex:0 0 95%;scroll-snap-align:center;max-width:none}
   .polaroid-grid::-webkit-scrollbar{display:none}
   .polaroid{max-width:none}
   .clicker-btn{width:180px;height:180px;font-size:1.4rem}.clicker-counter{font-size:6rem}
   .kpop-grid{grid-template-columns:repeat(2,1fr)}
   .fox-quote{padding:20px 25px}.fox-quote .text{font-size:1.3rem}
-  #heart{font-size:8px;letter-spacing:0}
-  .heart-caption{font-size:1.3rem}
+  #heart{font-size:9px;letter-spacing:0}
 }
 </style>
 </head>
@@ -148,8 +143,8 @@ body{min-height:100vh}
 <!-- ТАЙМЕР -->
 <div class="screen show-flex" id="screen-timer">
   <h1 class="intro-title">Лена</h1>
-  <p class="intro-subtitle" id="timer-subtitle">Совсем скоро начнется новая глава...</p>
-  <div class="countdown" id="countdown">
+  <p class="intro-subtitle">Совсем скоро начнется новая глава...</p>
+  <div class="countdown">
     <div class="time-box"><div class="time-number" id="days">00</div><div class="time-label">Дней</div></div>
     <div class="time-box"><div class="time-number" id="hours">00</div><div class="time-label">Часов</div></div>
     <div class="time-box"><div class="time-number" id="minutes">00</div><div class="time-label">Минут</div></div>
@@ -197,12 +192,10 @@ body{min-height:100vh}
   </div>
 </div>
 
-<!-- СЕРДЦЕ -->
+<!-- ПУЛЬСИРУЮЩЕЕ СЕРДЦЕ -->
 <div class="screen show-flex" id="screen-ascii" style="display:none">
   <div class="heart-wrap">
     <pre id="heart"></pre>
-    <div class="heart-caption" id="heart-caption">и они жили долго и счастливо...</div>
-    <div class="heart-sub" id="heart-sub">как в твоей любимой истории 🤍</div>
   </div>
 </div>
 
@@ -245,7 +238,6 @@ function showScreen(id){
   window.scrollTo(0,0);
 }
 
-/* ===== ТАЙМЕР С ПРАВИЛЬНЫМ ОТСЧЁТОМ ===== */
 var targetDate=new Date('2026-12-02T00:00:00').getTime();
 var timerExpired=false;
 
@@ -254,33 +246,26 @@ function updateCountdown(){
   var d=targetDate-now;
   
   if(d<0){
-    // Время вышло
     if(!timerExpired){
       timerExpired=true;
-      document.getElementById('timer-subtitle').innerText="Тебе уже 20 лет! 🎉";
-      document.getElementById('countdown').innerHTML=
-        '<div class="time-box"><div class="time-number" id="passed-days">0</div><div class="time-label">дней</div></div>'+
-        '<div class="time-box"><div class="time-number" id="passed-hours">0</div><div class="time-label">часов</div></div>'+
-        '<div class="time-box"><div class="time-number" id="passed-minutes">0</div><div class="time-label">минут</div></div>'+
-        '<div class="time-box"><div class="time-number" id="passed-seconds">0</div><div class="time-label">секунд</div></div>';
+      document.querySelector('.intro-subtitle').innerText="Тебе уже 20 лет! 🎉";
+      document.getElementById('days').parentElement.innerHTML='<div class="time-number" id="passed-days">0</div><div class="time-label">дней</div>';
+      document.getElementById('hours').parentElement.innerHTML='<div class="time-number" id="passed-hours">0</div><div class="time-label">часов</div>';
+      document.getElementById('minutes').parentElement.innerHTML='<div class="time-number" id="passed-minutes">0</div><div class="time-label">минут</div>';
+      document.getElementById('seconds').parentElement.innerHTML='<div class="time-number" id="passed-seconds">0</div><div class="time-label">секунд</div>';
     }
     var passed=Math.abs(d);
     var dd=Math.floor(passed/86400000);
     var hh=Math.floor((passed%86400000)/3600000);
     var mm=Math.floor((passed%3600000)/60000);
     var ss=Math.floor((passed%60000)/1000);
-    var pd=document.getElementById('passed-days');
-    var ph=document.getElementById('passed-hours');
-    var pm=document.getElementById('passed-minutes');
-    var ps=document.getElementById('passed-seconds');
-    if(pd)pd.innerText=dd;
-    if(ph)ph.innerText=hh;
-    if(pm)pm.innerText=mm;
-    if(ps)ps.innerText=ss;
+    if(document.getElementById('passed-days'))document.getElementById('passed-days').innerText=dd;
+    if(document.getElementById('passed-hours'))document.getElementById('passed-hours').innerText=hh;
+    if(document.getElementById('passed-minutes'))document.getElementById('passed-minutes').innerText=mm;
+    if(document.getElementById('passed-seconds'))document.getElementById('passed-seconds').innerText=ss;
     return;
   }
   
-  // Обратный отсчёт
   var dd=Math.floor(d/86400000);
   var hh=Math.floor((d%86400000)/3600000);
   var mm=Math.floor((d%3600000)/60000);
@@ -294,7 +279,6 @@ function updateCountdown(){
 setInterval(updateCountdown,1000);
 updateCountdown();
 
-/* ===== МУЗЫКА ===== */
 var music1=document.getElementById('music1');
 music1.volume=0;music1.currentTime=3;
 music1.play().catch(function(){document.addEventListener('click',function(){music1.play().catch(function(){});},{once:true});});
@@ -304,7 +288,6 @@ document.getElementById('enter-btn').addEventListener('click',function(){
   showScreen('screen-photos');
 });
 
-/* ===== ФОТО ===== */
 var photos=[
   {c:"Твоя улыбка в тот день"},{c:"Наша первая прогулка"},{c:"Тот самый кофе ☕"},
   {c:"Когда мы смеялись до слёз"},{c:"Закат, который ты любишь"},{c:"Ты в своей стихии 🌿"},
@@ -325,7 +308,6 @@ document.querySelectorAll('.reactions').forEach(function(row){row.querySelectorA
 
 document.getElementById('to-clicker').addEventListener('click',function(){showScreen('screen-clicker');});
 
-/* ===== КНОПКА 20 РАЗ ===== */
 var clickCount=20;
 var phrases=["Ты справишься","Ещё чуть-чуть","Ты сильнее, чем думаешь","Каждый шаг имеет значение","Ты уникальна","Верь в себя","Ты достойна лучшего","Продолжай идти","Ты — свет","Всё получится","Ты не одна","Твоя сила внутри","Дыши. Ты справляешься","Ты — чудо","Мир стал лучше с тобой","Твоя улыбка — это всё","Ты — моя гордость","Ещё немного...","Почти всё...","Готова? Смотри..."];
 var clickerBtn=document.getElementById('clicker-btn');
@@ -344,7 +326,6 @@ clickerBtn.addEventListener('click',function(){
   }
 });
 
-/* ===== ТИКТОК ===== */
 var tiktokVideos=document.querySelectorAll('.tiktok-video video');
 var tiktokContainer=document.getElementById('tiktok-container');
 function startTiktok(){if(tiktokVideos[0]){tiktokVideos[0].muted=false;tiktokVideos[0].play().catch(function(){});}}
@@ -358,7 +339,9 @@ document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
   commentInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&this.value.trim()){var item=document.createElement('div');item.className='comment-item';item.innerText=this.value.trim();commentsList.appendChild(item);this.value='';}});
 });
 
-/* ===== СЕРДЦЕ: ПУЛЬСАЦИЯ → РАССЫПАНИЕ → K-POP ===== */
+/* ============================================================
+   ПУЛЬСИРУЮЩЕЕ СЕРДЦЕ → РАССЫПАНИЕ → АВТОПЕРЕХОД В K-POP
+   ============================================================ */
 var heartRaf=null;
 function startHeart(){
   stopHeart();
@@ -381,8 +364,8 @@ function startHeart(){
   var Lx=0.3,Ly=0.5,Lz=-0.8;
   var Ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz);Lx/=Ll;Ly/=Ll;Lz/=Ll;
 
-  function renderBeat(pulse){
-    var rows=[],cells=[];
+  function renderBeat(){
+    var rows=[];
     for(var j=0;j<H;j++){
       var line="";
       for(var i=0;i<W;i++){
@@ -393,7 +376,7 @@ function startHeart(){
         var fl=Math.sqrt(fx*fx+fy*fy+fz*fz);fx/=fl;fy/=fl;fz/=fl;
         var ox=0,oy=0,oz=-2.5,hit=false,hx=0,hy=0,hz=0,tt=0;
         for(var step=0;step<100;step++){
-          var rx=(ox+fx*tt)/pulse,ry=(oy+fy*tt)/pulse,rz=(oz+fz*tt)/pulse;
+          var rx=ox+fx*tt,ry=oy+fy*tt,rz=oz+fz*tt;
           var f=heartF(rx,ry,rz);
           if(f<0.001){hit=true;hx=rx;hy=ry;hz=rz;break;}
           tt+=0.05;if(tt>5)break;
@@ -415,12 +398,10 @@ function startHeart(){
         else if(lum<0.65)col='rgb(80,160,110)';
         else col='rgb(230,200,100)';
         line+='<span style="color:'+col+'">'+chars.charAt(ci)+'</span>';
-        cells.push({i:i,j:j,ch:chars.charAt(ci),col:col});
       }
       rows.push(line);
     }
     pre.innerHTML=rows.join('\n');
-    return cells;
   }
 
   function renderFall(){
@@ -450,10 +431,15 @@ function startHeart(){
   function frame(now){
     var elapsed=(now-t0)/1000;
     if(phase==='beat'){
-      var pulse=1+0.09*Math.sin(elapsed*3.5);
-      renderBeat(pulse);
+      renderBeat();
       if(elapsed>5){
-        var cells=renderBeat(pulse);
+        // рассыпаем сердце
+        var cells=[];
+        for(var j=0;j<H;j++){
+          for(var i=0;i<W;i++){
+            cells.push({i:i,j:j,ch:chars.charAt(Math.floor(Math.random()*(chars.length-1))+1),col:'rgb(180,60,60)'});
+          }
+        }
         particles=cells.map(function(c){
           var ml=50+Math.random()*50;
           return {x:c.i,y:c.j,vx:(Math.random()-0.5)*0.5,vy:-(Math.random()*0.4),ch:c.ch,col:c.col,life:ml,maxLife:ml,dead:false};
@@ -475,8 +461,6 @@ function startHeart(){
     if(phase!=='done')heartRaf=requestAnimationFrame(frame);
   }
   heartRaf=requestAnimationFrame(frame);
-  setTimeout(function(){document.getElementById('heart-caption').classList.add('visible');},2000);
-  setTimeout(function(){document.getElementById('heart-sub').classList.add('visible');},3000);
 }
 function stopHeart(){if(heartRaf){cancelAnimationFrame(heartRaf);heartRaf=null;}}
 
@@ -486,7 +470,6 @@ document.getElementById('to-ascii').addEventListener('click',function(){
   startHeart();
 });
 
-/* ===== K-POP ===== */
 var kpopData=[
   {artist:"BLACKPINK",song:"Lovesick Girls",img:"images/kpop1.jpg",audio:"audio/kpop1.mp3"},
   {artist:"BTS",song:"Spring Day",img:"images/kpop2.jpg",audio:"audio/kpop2.mp3"},
@@ -500,7 +483,6 @@ var kpopData=[
 function loadKpop(){var grid=document.getElementById('kpop-grid');grid.innerHTML='';kpopData.forEach(function(k){var div=document.createElement('div');div.className='kpop-item';div.innerHTML='<img src="'+k.img+'" alt="'+k.artist+'"><div class="song">'+k.song+'</div><div class="artist">'+k.artist+'</div><audio controls src="'+k.audio+'"></audio>';grid.appendChild(div);});}
 document.getElementById('to-fox').addEventListener('click',function(){document.getElementById('bg').style.background='linear-gradient(180deg,#e8945a 0%,#f4b87a 50%,#e8945a 100%)';showScreen('screen-fox');loadFoxQuotes();});
 
-/* ===== ЛИСЬЯ НОРА ===== */
 var foxQuotesData=[
   {text:"«Мир жесток, верно, Нил? Будь это неправдой, тебя бы здесь не было».",author:"Эндрю Миньярд",dialog:"— Жесток не мир, а люди. — Нил Джостен"},
   {text:"«Просто я готов дать человеку второй шанс. Второй, третий, четвертый, да хоть двадцатый — главное, на один больше, чем тебе дадут все остальные».",author:"Ники Хэммик",dialog:""},
