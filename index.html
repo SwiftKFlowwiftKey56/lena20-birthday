@@ -81,10 +81,10 @@ body{min-height:100vh}
 .tiktok-video.linked{scroll-snap-align:none}
 .linked-badge{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 16px;border-radius:20px;font-size:.8rem;color:#fff;z-index:10}
 
-/* ===== 3D ASCII СЕРДЦЕ ===== */
+/* ===== ПУЛЬСИРУЮЩЕЕ ASCII СЕРДЦЕ ===== */
 #screen-ascii{background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 .heart-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh}
-#heart{font-family:'Courier New',monospace;font-size:11px;line-height:1.05;letter-spacing:1px;white-space:pre;text-align:center;transition:opacity 1s}
+#heart{font-family:'Courier New',monospace;font-size:13px;line-height:1.05;letter-spacing:1px;white-space:pre;text-align:center;transition:opacity 1s}
 .heart-caption{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;color:#fff;margin-top:30px;opacity:0;transition:opacity 2s}
 .heart-caption.visible{opacity:1}
 .heart-sub{font-size:.95rem;color:rgba(255,255,255,.55);margin-top:12px;opacity:0;transition:opacity 2s .5s}
@@ -129,14 +129,14 @@ body{min-height:100vh}
 @media (max-width:768px){
   .intro-title{font-size:2.5rem}.main-title{font-size:3rem}.section-title{font-size:2.1rem}
   .time-box{min-width:70px;padding:15px}.time-number{font-size:2rem}
-  .polaroid-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:6px 4vw 30px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
-  .polaroid-grid>*{flex:0 0 78%;scroll-snap-align:center;max-width:none}
+  .polaroid-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:6px 5vw 30px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+  .polaroid-grid>*{flex:0 0 90%;scroll-snap-align:center;max-width:none}
   .polaroid-grid::-webkit-scrollbar{display:none}
   .polaroid{max-width:none}
   .clicker-btn{width:180px;height:180px;font-size:1.4rem}.clicker-counter{font-size:6rem}
   .kpop-grid{grid-template-columns:repeat(2,1fr)}
   .fox-quote{padding:20px 25px}.fox-quote .text{font-size:1.3rem}
-  #heart{font-size:7px;letter-spacing:0}
+  #heart{font-size:8px;letter-spacing:0}
   .heart-caption{font-size:1.3rem}
 }
 </style>
@@ -197,13 +197,12 @@ body{min-height:100vh}
   </div>
 </div>
 
-<!-- 3D ASCII СЕРДЦЕ -->
+<!-- ПУЛЬСИРУЮЩЕЕ СЕРДЦЕ (без кнопки — переход автоматический) -->
 <div class="screen show-flex" id="screen-ascii" style="display:none">
   <div class="heart-wrap">
     <pre id="heart"></pre>
     <div class="heart-caption" id="heart-caption">и они жили долго и счастливо...</div>
     <div class="heart-sub" id="heart-sub">как в твоей любимой истории 🤍</div>
-    <button class="btn-next-section" id="to-kpop" style="margin-top:30px;background:linear-gradient(135deg,#dcb5b8,#b5c4b1);color:#fff">Дальше →</button>
   </div>
 </div>
 
@@ -231,275 +230,4 @@ body{min-height:100vh}
 
 <!-- ФИНАЛЬНОЕ ВИДЕО -->
 <div class="screen show-flex" id="screen-final" style="display:none">
-  <video id="final-video" controls playsinline><source src="videos/gift.mp4" type="video/mp4"></video>
-</div>
-
-<div class="lightbox" id="lightbox"><button class="lightbox-close" id="lightbox-close">×</button><div id="lightbox-content"></div></div>
-
-<script>
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('show','show-flex');s.style.display='none';});
-  var s=document.getElementById(id);
-  if(id==='screen-timer'||id==='screen-clicker'||id==='screen-ascii'||id==='screen-final'){s.classList.add('show-flex');s.style.display='flex';}
-  else{s.classList.add('show');s.style.display='block';}
-  setTimeout(function(){s.style.opacity='1';},50);
-  window.scrollTo(0,0);
-}
-
-var targetDate=new Date('2026-12-02T00:00:00').getTime();
-function updateCountdown(){
-  var d=targetDate-Date.now();
-  if(d<0){document.querySelector('.intro-subtitle').innerText="Этот день настал...";['days','hours','minutes','seconds'].forEach(function(i){document.getElementById(i).innerText="00";});return;}
-  var dd=Math.floor(d/86400000),hh=Math.floor((d%86400000)/3600000),mm=Math.floor((d%3600000)/60000),ss=Math.floor((d%60000)/1000);
-  var p=function(n){return n<10?"0"+n:n;};
-  document.getElementById('days').innerText=p(dd);document.getElementById('hours').innerText=p(hh);document.getElementById('minutes').innerText=p(mm);document.getElementById('seconds').innerText=p(ss);
-}
-setInterval(updateCountdown,1000);updateCountdown();
-
-var music1=document.getElementById('music1');
-music1.volume=0;music1.currentTime=3;
-music1.play().catch(function(){document.addEventListener('click',function(){music1.play().catch(function(){});},{once:true});});
-
-document.getElementById('enter-btn').addEventListener('click',function(){
-  var vol=0;var fade=setInterval(function(){vol+=0.05;if(vol>=0.5){vol=0.5;clearInterval(fade);}music1.volume=vol;},100);
-  showScreen('screen-photos');
-});
-
-var photos=[
-  {c:"Твоя улыбка в тот день"},{c:"Наша первая прогулка"},{c:"Тот самый кофе ☕"},
-  {c:"Когда мы смеялись до слёз"},{c:"Закат, который ты любишь"},{c:"Ты в своей стихии 🌿"},
-  {c:"Самый уютный вечер"},{c:"Твои глаза 🤍"},{c:"Момент, который я не забуду"},
-  {c:"И это только начало"},{c:"Тот вечер у моря"},{c:"Наша случайная вылазка"},
-  {c:"Ты, сосредоточенная и красивая"},{c:"Самая смешная наша фотка"},{c:"Осень, ты и плед"},
-  {c:"Тот самый кадр на память"},{c:"Танцы на кухне 💃"},{c:"Утро, которое не хотелось заканчивать"},
-  {c:"Твоя любимая чашка"},{c:"Мы. Просто мы."}
-];
-var gallery=document.getElementById('gallery');
-for(var i=0;i<photos.length;i++){
-  var div=document.createElement('div');div.className='polaroid';
-  div.innerHTML='<img src="images/photo'+(i+1)+'.jpg" alt="Момент '+(i+1)+'"><div class="polaroid-caption">'+photos[i].c+'</div><div class="reactions"><button class="react-btn">❤️</button></div>';
-  (function(src){div.addEventListener('click',function(){document.getElementById('lightbox-content').innerHTML='<img src="'+src+'">';document.getElementById('lightbox').classList.add('active');});})(div.querySelector('img').src);
-  gallery.appendChild(div);
-}
-document.querySelectorAll('.reactions').forEach(function(row){row.querySelectorAll('.react-btn').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();this.classList.toggle('active');});});});
-
-document.getElementById('to-clicker').addEventListener('click',function(){showScreen('screen-clicker');});
-
-var clickCount=20;
-var phrases=["Ты справишься","Ещё чуть-чуть","Ты сильнее, чем думаешь","Каждый шаг имеет значение","Ты уникальна","Верь в себя","Ты достойна лучшего","Продолжай идти","Ты — свет","Всё получится","Ты не одна","Твоя сила внутри","Дыши. Ты справляешься","Ты — чудо","Мир стал лучше с тобой","Твоя улыбка — это всё","Ты — моя гордость","Ещё немного...","Почти всё...","Готова? Смотри..."];
-var clickerBtn=document.getElementById('clicker-btn');
-var clickerCount=document.getElementById('clicker-count');
-var clickerPhrase=document.getElementById('clicker-phrase');
-clickerBtn.addEventListener('click',function(){
-  if(clickCount<=0)return;clickCount--;clickerCount.innerText=clickCount;
-  var phrase=phrases[20-clickCount-1]||"";clickerPhrase.innerText=phrase;clickerPhrase.classList.remove('show');setTimeout(function(){clickerPhrase.classList.add('show');},50);
-  if(clickCount===0){
-    clickerBtn.innerText="✨";clickerBtn.disabled=true;
-    var vol=0.5;var fade=setInterval(function(){vol-=0.05;if(vol<=0){vol=0;clearInterval(fade);music1.pause();}music1.volume=vol;},80);
-    setTimeout(function(){
-      document.getElementById('bg').style.background='#000';
-      setTimeout(function(){showScreen('screen-tiktok');startTiktok();},800);
-    },2000);
-  }
-});
-
-var tiktokVideos=document.querySelectorAll('.tiktok-video video');
-var tiktokContainer=document.getElementById('tiktok-container');
-function startTiktok(){if(tiktokVideos[0]){tiktokVideos[0].muted=false;tiktokVideos[0].play().catch(function(){});}}
-var tiktokObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){var video=entry.target.querySelector('video');if(!video)return;if(entry.isIntersecting&&entry.intersectionRatio>0.7){video.muted=false;video.play().catch(function(){});}else{video.pause();}});},{root:tiktokContainer,threshold:0.7});
-document.querySelectorAll('.tiktok-video').forEach(function(v){tiktokObserver.observe(v);});
-document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
-  var likeBtn=videoEl.querySelector('.like-btn');var commentToggle=videoEl.querySelector('.comment-toggle');
-  var commentsBox=videoEl.querySelector('.tiktok-comments');var commentsList=videoEl.querySelector('.comments-list');var commentInput=videoEl.querySelector('.comment-input');
-  likeBtn.addEventListener('click',function(){this.classList.toggle('active');});
-  commentToggle.addEventListener('click',function(){commentsBox.classList.toggle('show');});
-  commentInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&this.value.trim()){var item=document.createElement('div');item.className='comment-item';item.innerText=this.value.trim();commentsList.appendChild(item);this.value='';}});
-});
-
-/* ============================================================
-   3D ASCII СЕРДЦЕ — правильное вращающееся сердце
-   ============================================================ */
-var heartRaf=null;
-function startHeart(){
-  stopHeart();
-  var pre=document.getElementById('heart');
-  var mobile=window.innerWidth<700;
-  var W=mobile?40:60;
-  var H=mobile?20:25;
-  var chars=" .:-=+*#%@";
-  
-  var stars=[];
-  for(var s=0;s<30;s++){
-    stars.push({x:Math.floor(Math.random()*W),y:Math.floor(Math.random()*H)});
-  }
-  
-  var rot=0;
-  
-  function heartF(x,y,z){
-    var a=x*x+y*y+z*z-1;
-    return a*a*a-x*x*y*y*y-z*z*y*y*y/10;
-  }
-  
-  var Lx=0.3, Ly=0.5, Lz=-0.8;
-  var Ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz);
-  Lx/=Ll; Ly/=Ll; Lz/=Ll;
-  
-  function frame(){
-    rot+=0.03;
-    var ca=Math.cos(rot), sa=Math.sin(rot);
-    var pulse=1+0.05*Math.sin(rot*4);
-    
-    var rows=[];
-    for(var j=0;j<H;j++){
-      var line="";
-      for(var i=0;i<W;i++){
-        var isStar=false;
-        for(var q=0;q<stars.length;q++){
-          if(stars[q].x===i&&stars[q].y===j){isStar=true;break;}
-        }
-        
-        if(isStar){
-          line+='<span style="color:rgba(255,255,255,.3)">·</span>';
-          continue;
-        }
-        
-        var fx=(i-W/2)/(W/2)*1.2;
-        var fy=(H/2-j)/(H/2)*1.0;
-        var fz=1.0;
-        
-        var fl=Math.sqrt(fx*fx+fy*fy+fz*fz);
-        fx/=fl; fy/=fl; fz/=fl;
-        
-        var ox=0, oy=0, oz=-2.5;
-        var hit=false;
-        var hx=0, hy=0, hz=0;
-        
-        var t=0;
-        for(var step=0;step<100;step++){
-          var px=ox+fx*t;
-          var py=oy+fy*t;
-          var pz=oz+fz*t;
-          
-          var rx=px*ca+pz*sa;
-          var rz=-px*sa+pz*ca;
-          var ry=py;
-          
-          rx/=pulse; ry/=pulse; rz/=pulse;
-          
-          var f=heartF(rx,ry,rz);
-          
-          if(f<0.001){
-            hit=true;
-            hx=rx; hy=ry; hz=rz;
-            break;
-          }
-          
-          t+=0.05;
-          if(t>5)break;
-        }
-        
-        if(!hit){
-          line+=' ';
-          continue;
-        }
-        
-        var e=0.01;
-        var gx=heartF(hx+e,hy,hz)-heartF(hx-e,hy,hz);
-        var gy=heartF(hx,hy+e,hz)-heartF(hx,hy-e,hz);
-        var gz=heartF(hx,hy,hz+e)-heartF(hx,hy,hz-e);
-        var gl=Math.sqrt(gx*gx+gy*gy+gz*gz)||1;
-        gx/=gl; gy/=gl; gz/=gl;
-        
-        var nx=gx*ca-gz*sa;
-        var nz=gx*sa+gz*ca;
-        var ny=gy;
-        
-        var lum=nx*Lx+ny*Ly+nz*Lz;
-        if(lum<0)lum=0;
-        lum=lum*0.8+0.2;
-        
-        var ci=Math.floor(lum*(chars.length-1));
-        if(ci<1)ci=1;
-        var ch=chars.charAt(ci);
-        
-        var col;
-        if(lum<0.25)col='rgb(180,60,60)';
-        else if(lum<0.45)col='rgb(100,100,180)';
-        else if(lum<0.65)col='rgb(80,160,110)';
-        else col='rgb(230,200,100)';
-        
-        line+='<span style="color:'+col+'">'+ch+'</span>';
-      }
-      rows.push(line);
-    }
-    pre.innerHTML=rows.join('\n');
-    heartRaf=requestAnimationFrame(frame);
-  }
-  
-  heartRaf=requestAnimationFrame(frame);
-  setTimeout(function(){document.getElementById('heart-caption').classList.add('visible');},2500);
-  setTimeout(function(){document.getElementById('heart-sub').classList.add('visible');},3500);
-}
-function stopHeart(){if(heartRaf){cancelAnimationFrame(heartRaf);heartRaf=null;}}
-
-// ===== ВОТ ЭТОТ БЛОК БЫЛ ПРОПУЩЕН! =====
-document.getElementById('to-ascii').addEventListener('click',function(){
-  document.getElementById('bg').style.background='#000';
-  showScreen('screen-ascii');
-  startHeart();
-});
-// ==========================================
-
-// После сердца → K-pop
-document.getElementById('to-kpop').addEventListener('click',function(){
-  stopHeart();
-  document.getElementById('bg').style.background='linear-gradient(135deg,#6b5b8a,#9b8ab8)';
-  showScreen('screen-kpop');
-  loadKpop();
-});
-
-var kpopData=[
-  {artist:"BLACKPINK",song:"Lovesick Girls",img:"images/kpop1.jpg",audio:"audio/kpop1.mp3"},
-  {artist:"BTS",song:"Spring Day",img:"images/kpop2.jpg",audio:"audio/kpop2.mp3"},
-  {artist:"TWICE",song:"Feel Special",img:"images/kpop3.jpg",audio:"audio/kpop3.mp3"},
-  {artist:"NewJeans",song:"Ditto",img:"images/kpop4.jpg",audio:"audio/kpop4.mp3"},
-  {artist:"IVE",song:"Love Dive",img:"images/kpop5.jpg",audio:"audio/kpop5.mp3"},
-  {artist:"aespa",song:"Next Level",img:"images/kpop6.jpg",audio:"audio/kpop6.mp3"},
-  {artist:"Red Velvet",song:"Psycho",img:"images/kpop7.jpg",audio:"audio/kpop7.mp3"},
-  {artist:"Stray Kids",song:"Back Door",img:"images/kpop8.jpg",audio:"audio/kpop8.mp3"}
-];
-function loadKpop(){var grid=document.getElementById('kpop-grid');grid.innerHTML='';kpopData.forEach(function(k){var div=document.createElement('div');div.className='kpop-item';div.innerHTML='<img src="'+k.img+'" alt="'+k.artist+'"><div class="song">'+k.song+'</div><div class="artist">'+k.artist+'</div><audio controls src="'+k.audio+'"></audio>';grid.appendChild(div);});}
-document.getElementById('to-fox').addEventListener('click',function(){document.getElementById('bg').style.background='linear-gradient(180deg,#e8945a 0%,#f4b87a 50%,#e8945a 100%)';showScreen('screen-fox');loadFoxQuotes();});
-
-var foxQuotesData=[
-  {text:"«Мир жесток, верно, Нил? Будь это неправдой, тебя бы здесь не было».",author:"Эндрю Миньярд",dialog:"— Жесток не мир, а люди. — Нил Джостен"},
-  {text:"«Просто я готов дать человеку второй шанс. Второй, третий, четвертый, да хоть двадцатый — главное, на один больше, чем тебе дадут все остальные».",author:"Ники Хэммик",dialog:""},
-  {text:"«Родство ещё не делает нас семьёй».",author:"Эндрю Миньярд",dialog:""},
-  {text:"«Если он играет лучше, не значит, что его жизнь важнее моей».",author:"Нил Джостен",dialog:""},
-  {text:"«Моё внимание ты привлёк, теперь попробуй удержать интерес».",author:"Эндрю Миньярд",dialog:""},
-  {text:"«Не требуй правды, если не воспринимаешь её всерьёз».",author:"Нил Джостен",dialog:""},
-  {text:"«Прошлое всё равно тебя догонит».",author:"Эндрю Миньярд",dialog:""},
-  {text:"«С сегодняшнего дня и до следующего мая ты останешься Нилом Джостеном, а я — человеком, который пообещал тебя защитить».",author:"Эндрю Миньярд",dialog:""},
-  {text:"«Я не верю в семью. — А кто сейчас верит?»",author:"Ники и Нил",dialog:""},
-  {text:"«Ты останешься здесь. Ты останешься с нами. Если они попытаются тебя увезти, то жестоко обломаются».",author:"Эндрю Миньярд",dialog:""}
-];
-function loadFoxQuotes(){
-  var container=document.getElementById('fox-quotes');container.innerHTML='';
-  foxQuotesData.forEach(function(q){
-    var div=document.createElement('div');div.className='fox-quote';
-    var html='<div class="text">'+q.text+'</div><div class="author">— '+q.author+'</div>';
-    if(q.dialog){html+='<div class="dialog">'+q.dialog+'</div>';}
-    div.innerHTML=html;container.appendChild(div);
-  });
-  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.3});
-  document.querySelectorAll('.fox-quote').forEach(function(q){obs.observe(q);});
-}
-
-document.getElementById('open-gift').addEventListener('click',function(){document.getElementById('bg').style.background='#000';showScreen('screen-final');var fv=document.getElementById('final-video');fv.play().catch(function(){});});
-
-document.getElementById('lightbox-close').addEventListener('click',function(){document.getElementById('lightbox').classList.remove('active');document.getElementById('lightbox-content').innerHTML='';});
-document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this){this.classList.remove('active');document.getElementById('lightbox-content').innerHTML='';}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lightbox').classList.remove('active');document.getElementById('lightbox-content').innerHTML='';}});
-</script>
-</body>
-</html>
+  <video id="final-video" controls playsinline><source src="videos/gift.mp
