@@ -96,7 +96,6 @@ body{min-height:100vh}
   .polaroid-grid::-webkit-scrollbar{display:none}
   .polaroid{max-width:none}
   .clicker-btn{width:180px;height:180px;font-size:1.4rem}.clicker-counter{font-size:6rem}
-  #heart{font-size:9px;letter-spacing:0}
 }
 </style>
 </head>
@@ -269,12 +268,6 @@ document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
   commentToggle.addEventListener('click',function(){commentsBox.classList.toggle('show');});
   commentInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&this.value.trim()){var item=document.createElement('div');item.className='comment-item';item.innerText=this.value.trim();commentsList.appendChild(item);this.value='';}});
 });
-
-
-
-  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.3});
-  document.querySelectorAll('.fox-quote').forEach(function(q){obs.observe(q);});
-}
 
 document.getElementById('lightbox-close').addEventListener('click',function(){document.getElementById('lightbox').classList.remove('active');document.getElementById('lightbox-content').innerHTML='';});
 document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this){this.classList.remove('active');document.getElementById('lightbox-content').innerHTML='';}});
