@@ -61,7 +61,6 @@ body{min-height:100vh}
 .clicker-phrase{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;color:var(--text-accent);margin-top:30px;min-height:60px;max-width:600px;opacity:0;transition:opacity .6s}
 .clicker-phrase.show{opacity:1}
 
-
 /* ТИКТОК */
 #screen-tiktok{background:#000;color:#fff;padding:0;overflow:hidden}
 .tiktok-container{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -80,7 +79,6 @@ body{min-height:100vh}
 .tiktok-end{height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;scroll-snap-align:start}
 .tiktok-end h2{font-family:'Cormorant Garamond',serif;font-size:3rem;margin-bottom:20px}
 .tiktok-end p{font-size:1.2rem;opacity:.8}
-/* Связанные видео — без разрыва */
 .tiktok-video.linked{scroll-snap-align:none}
 .linked-badge{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 16px;border-radius:20px;font-size:.8rem;color:#fff;z-index:10}
 
@@ -173,19 +171,18 @@ body{min-height:100vh}
   <div class="clicker-phrase" id="clicker-phrase"></div>
 </div>
 
-
-<!-- ТИКТОК (8 видео) -->
+<!-- ТИКТОК -->
 <div class="screen" id="screen-tiktok">
   <div class="tiktok-container" id="tiktok-container">
     <div class="tiktok-video"><video src="videos/vid1.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
-    <div class="tiktok-video"><video src="videos/d5fcc25a66118cb10c22678783e0fca6.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
+    <div class="tiktok-video"><video src="videos/vid2.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
     <div class="tiktok-video"><video src="videos/vid3.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
     <div class="tiktok-video"><video src="videos/vid4.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
     <div class="tiktok-video"><video src="videos/vid5.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
     <div class="tiktok-video"><video src="videos/vid6.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
     <div class="tiktok-video"><video src="videos/vid7.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
-    <div class="tiktok-video"><video src="videos/vid4.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
-    <div class="tiktok-video"><video src="videos/VID_20261128_190606_664.mp4" loop playsinline muted></video><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
+    <div class="tiktok-video linked"><video src="videos/vid8.mp4" loop playsinline muted></video><div class="linked-badge">часть 1 из 2</div><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
+    <div class="tiktok-video linked"><video src="videos/vid9.mp4" loop playsinline muted></video><div class="linked-badge">часть 2 из 2 — финал 🤍</div><div class="tiktok-side"><button class="tiktok-action like-btn">❤️</button><button class="tiktok-action comment-toggle">💬</button></div><div class="tiktok-comments"><div class="comments-list"></div><input class="comment-input" placeholder="Написать комментарий..."></div></div>
     <div class="tiktok-end"><h2>Ты просмотрела весь тикток 🤍</h2><p>Но это ещё не всё...</p><button class="btn-next-section" id="to-kpop" style="margin-top:30px;background:linear-gradient(135deg,#dcb5b8,#b5c4b1);color:#fff">Дальше →</button></div>
   </div>
 </div>
@@ -223,7 +220,7 @@ body{min-height:100vh}
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('show','show-flex');s.style.display='none';});
   var s=document.getElementById(id);
-  if(id==='screen-timer'||id==='screen-clicker'||id==='screen-relax'||id==='screen-final'){s.classList.add('show-flex');s.style.display='flex';}
+  if(id==='screen-timer'||id==='screen-clicker'||id==='screen-final'){s.classList.add('show-flex');s.style.display='flex';}
   else{s.classList.add('show');s.style.display='block';}
   setTimeout(function(){s.style.opacity='1';},50);
   window.scrollTo(0,0);
@@ -279,15 +276,10 @@ clickerBtn.addEventListener('click',function(){
   if(clickCount===0){
     clickerBtn.innerText="✨";clickerBtn.disabled=true;
     var vol=0.5;var fade=setInterval(function(){vol-=0.05;if(vol<=0){vol=0;clearInterval(fade);music1.pause();}music1.volume=vol;},80);
-    // Плавный переход в экран расслабления
+    // Сразу переход в тикток (без экрана расслабления)
     setTimeout(function(){
       document.getElementById('bg').style.background='#000';
-      setTimeout(function(){showScreen('screen-relax');},800);
-      // Через 7 секунд автоматически переходим в тикток
-      setTimeout(function(){
-        showScreen('screen-tiktok');
-        startTiktok();
-      },7500);
+      setTimeout(function(){showScreen('screen-tiktok');startTiktok();},800);
     },2000);
   }
 });
@@ -305,6 +297,7 @@ document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
   commentInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&this.value.trim()){var item=document.createElement('div');item.className='comment-item';item.innerText=this.value.trim();commentsList.appendChild(item);this.value='';}});
 });
 
+// После тиктока → сразу в K-pop (без ASCII)
 document.getElementById('to-kpop').addEventListener('click',function(){
   document.getElementById('bg').style.background='linear-gradient(135deg,#6b5b8a,#9b8ab8)';
   showScreen('screen-kpop');
