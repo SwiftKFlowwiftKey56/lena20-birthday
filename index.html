@@ -250,10 +250,10 @@ document.getElementById('enter-btn').addEventListener('click',function(){
 var photos=[
   {c:"Твоя улыбка в тот день"},{c:"Наша прогулка"},{c:"Тут ты светишься"},
   {c:"Это было так давно"},{c:"Улыбашки"},{c:"Ты в своей стихии"},
-  {c:"Уютный день"},{c:"НЕшколота🤍"},{c:"Момент, который я не забуду"},
-  {c:"Корона, бро? "},{c:"Тот вечер в мае"},{c:"Наша случайная вылазка"},
-  {c:"Ты, сосредоточенная и красивая"},{c:"Самая смешная наша фотка"},{c:"Осень, ты и плед"},
-  {c:"Тот самый кадр на память"},{c:"Танцы на кухне 💃"},{c:"Утро, которое не хотелось заканчивать"},
+  {c:"Уютный день"},{c:"Ленусик🤍"},{c:"Момент, который я не забуду"},
+  {c:"Корона, бро? "},{c:"Тот вечер в мае"},{c:"Солнышко "},
+  {c:"Обмен прошел успешно "},{c:"11 класс бай-бай "},{c:"Тот самый кадр на память"},
+  {c:"С Днем Рождения!!!"},{c:"Танцы на кухне 💃"},{c:"Утро, которое не хотелось заканчивать"},
   {c:"Твоя любимая чашка"},{c:"Мы. Просто мы."}
 ];
 var gallery=document.getElementById('gallery');
@@ -291,11 +291,14 @@ function startTiktok(){if(tiktokVideos[0]){tiktokVideos[0].muted=false;tiktokVid
 var tiktokObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){var video=entry.target.querySelector('video');if(!video)return;if(entry.isIntersecting&&entry.intersectionRatio>0.7){video.muted=false;video.play().catch(function(){});}else{video.pause();}});},{root:tiktokContainer,threshold:0.7});
 document.querySelectorAll('.tiktok-video').forEach(function(v){tiktokObserver.observe(v);});
 document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
-  var likeBtn=videoEl.querySelector('.like-btn');var commentToggle=videoEl.querySelector('.comment-toggle');
-  var commentsBox=videoEl.querySelector('.tiktok-comments');var commentsList=videoEl.querySelector('.comments-list');var commentInput=videoEl.querySelector('.comment-input');
-  likeBtn.addEventListener('click',function(){this.classList.toggle('active');});
-  commentToggle.addEventListener('click',function(){commentsBox.classList.toggle('show');});
-  commentInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&this.value.trim()){var item=document.createElement('div');item.className='comment-item';item.innerText=this.value.trim();commentsList.appendChild(item);this.value='';}});
+  var likeBtn=videoEl.querySelector('.like-btn');
+  var commentToggle=videoEl.querySelector('.comment-toggle');
+  var commentsBox=videoEl.querySelector('.tiktok-comments');
+  var commentsList=videoEl.querySelector('.comments-list');
+  var commentInput=videoEl.querySelector('.comment-input');
+  if(likeBtn)likeBtn.addEventListener('click',function(){this.classList.toggle('active');});
+  if(commentToggle&&commentsBox)commentToggle.addEventListener('click',function(){commentsBox.classList.toggle('show');});
+  if(commentInput&&commentsList)commentInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&this.value.trim()){var item=document.createElement('div');item.className='comment-item';item.innerText=this.value.trim();commentsList.appendChild(item);this.value='';}});
 });
 
 var kpopData=[
