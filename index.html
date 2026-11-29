@@ -270,7 +270,7 @@ setInterval(updateCountdown,1000);
 updateCountdown();
 
 var music1=document.getElementById('music1');
-music1.volume=0;music1.currentTime=3;
+music1.volume=0;music1.currentTime=2;
 music1.play().catch(function(){document.addEventListener('click',function(){music1.play().catch(function(){});},{once:true});});
 
 document.getElementById('enter-btn').addEventListener('click',function(){
@@ -279,10 +279,10 @@ document.getElementById('enter-btn').addEventListener('click',function(){
 });
 
 var photos=[
-  {c:"Твоя улыбка в тот день"},{c:"Наша первая прогулка"},{c:"Тот самый кофе ☕"},
-  {c:"Когда мы смеялись до слёз"},{c:"Закат, который ты любишь"},{c:"Ты в своей стихии 🌿"},
-  {c:"Самый уютный вечер"},{c:"Твои глаза 🤍"},{c:"Момент, который я не забуду"},
-  {c:"И это только начало"},{c:"Тот вечер у моря"},{c:"Наша случайная вылазка"},
+  {c:"Твоя улыбка в тот день"},{c:"Наша прогулка"},{c:"Тут ты светишься"},
+  {c:"Это было так давно"},{c:"Улыбашки"},{c:"Ты в своей стихии"},
+  {c:"Уютный день"},{c:"НЕшколота🤍"},{c:"Момент, который я не забуду"},
+  {c:"Корона, бро? "},{c:"Тот вечер в мае"},{c:"Наша случайная вылазка"},
   {c:"Ты, сосредоточенная и красивая"},{c:"Самая смешная наша фотка"},{c:"Осень, ты и плед"},
   {c:"Тот самый кадр на память"},{c:"Танцы на кухне 💃"},{c:"Утро, которое не хотелось заканчивать"},
   {c:"Твоя любимая чашка"},{c:"Мы. Просто мы."}
