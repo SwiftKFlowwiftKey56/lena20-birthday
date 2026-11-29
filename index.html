@@ -81,10 +81,6 @@ body{min-height:100vh}
 .tiktok-video.linked{scroll-snap-align:none}
 .linked-badge{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 16px;border-radius:20px;font-size:.8rem;color:#fff;z-index:10}
 
-/* ===== ПУЛЬСИРУЮЩЕЕ ASCII СЕРДЦЕ ===== */
-#screen-ascii{background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.heart-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh}
-#heart{font-family:'Courier New',monospace;font-size:13px;line-height:1.05;letter-spacing:1px;white-space:pre;text-align:center;transition:opacity 1s}
 
 /* K-POP */
 #screen-kpop{background:linear-gradient(135deg,#6b5b8a,#9b8ab8);color:#fff}
@@ -192,12 +188,6 @@ body{min-height:100vh}
   </div>
 </div>
 
-<!-- ПУЛЬСИРУЮЩЕЕ СЕРДЦЕ -->
-<div class="screen show-flex" id="screen-ascii" style="display:none">
-  <div class="heart-wrap">
-    <pre id="heart"></pre>
-  </div>
-</div>
 
 <!-- K-POP -->
 <div class="screen" id="screen-kpop">
@@ -339,136 +329,7 @@ document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
   commentInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&this.value.trim()){var item=document.createElement('div');item.className='comment-item';item.innerText=this.value.trim();commentsList.appendChild(item);this.value='';}});
 });
 
-/* ============================================================
-   ПУЛЬСИРУЮЩЕЕ СЕРДЦЕ → РАССЫПАНИЕ → АВТОПЕРЕХОД В K-POP
-   ============================================================ */
-var heartRaf=null;
-function startHeart(){
-  stopHeart();
-  var pre=document.getElementById('heart');
-  var mobile=window.innerWidth<700;
-  var W=mobile?48:68;
-  var H=mobile?28:36;
-  var chars=" .:-=+*#%@";
-  var stars=[];
-  for(var s=0;s<35;s++)stars.push({x:Math.floor(Math.random()*W),y:Math.floor(Math.random()*H)});
 
-  var t0=performance.now();
-  var phase='beat';
-  var particles=null;
-
-  function heartF(x,y,z){
-    var a=x*x+y*y+z*z-1;
-    return a*a*a-x*x*y*y*y-z*z*y*y*y/10;
-  }
-  var Lx=0.3,Ly=0.5,Lz=-0.8;
-  var Ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz);Lx/=Ll;Ly/=Ll;Lz/=Ll;
-
-  function renderBeat(){
-    var rows=[];
-    for(var j=0;j<H;j++){
-      var line="";
-      for(var i=0;i<W;i++){
-        var isStar=false;
-        for(var q=0;q<stars.length;q++){if(stars[q].x===i&&stars[q].y===j){isStar=true;break;}}
-        if(isStar){line+='<span style="color:rgba(255,255,255,.3)">·</span>';continue;}
-        var fx=(i-W/2)/(W/2)*1.2,fy=(H/2-j)/(H/2)*1.0,fz=1.0;
-        var fl=Math.sqrt(fx*fx+fy*fy+fz*fz);fx/=fl;fy/=fl;fz/=fl;
-        var ox=0,oy=0,oz=-2.5,hit=false,hx=0,hy=0,hz=0,tt=0;
-        for(var step=0;step<100;step++){
-          var rx=ox+fx*tt,ry=oy+fy*tt,rz=oz+fz*tt;
-          var f=heartF(rx,ry,rz);
-          if(f<0.001){hit=true;hx=rx;hy=ry;hz=rz;break;}
-          tt+=0.05;if(tt>5)break;
-        }
-        if(!hit){line+=' ';continue;}
-        var e=0.01;
-        var gx=heartF(hx+e,hy,hz)-heartF(hx-e,hy,hz);
-        var gy=heartF(hx,hy+e,hz)-heartF(hx,hy-e,hz);
-        var gz=heartF(hx,hy,hz+e)-heartF(hx,hy,hz-e);
-        var gl=Math.sqrt(gx*gx+gy*gy+gz*gz)||1;gx/=gl;gy/=gl;gz/=gl;
-        var lum=gx*Lx+gy*Ly+gz*Lz;
-        if(lum<0)lum=0;
-        lum=lum*0.8+0.2;
-        var ci=Math.floor(lum*(chars.length-1));
-        if(ci<1)ci=1;
-        var col;
-        if(lum<0.25)col='rgb(180,60,60)';
-        else if(lum<0.45)col='rgb(100,100,180)';
-        else if(lum<0.65)col='rgb(80,160,110)';
-        else col='rgb(230,200,100)';
-        line+='<span style="color:'+col+'">'+chars.charAt(ci)+'</span>';
-      }
-      rows.push(line);
-    }
-    pre.innerHTML=rows.join('\n');
-  }
-
-  function renderFall(){
-    var rowsH=H+12;
-    var grid=[];
-    for(var j=0;j<rowsH;j++){grid.push(new Array(W).fill(' '));}
-    var alive=0;
-    for(var p=0;p<particles.length;p++){
-      var pt=particles[p];
-      if(pt.dead)continue;
-      pt.vy+=0.055;
-      pt.y+=pt.vy;
-      pt.x+=pt.vx;
-      pt.life-=1;
-      if(pt.y>rowsH||pt.life<=0){pt.dead=true;continue;}
-      alive++;
-      var ix=Math.round(pt.x),iy=Math.round(pt.y);
-      if(ix>=0&&ix<W&&iy>=0&&iy<rowsH){
-        var alpha=Math.max(0,pt.life/pt.maxLife);
-        grid[iy][ix]='<span style="color:'+pt.col+';opacity:'+alpha.toFixed(2)+'">'+pt.ch+'</span>';
-      }
-    }
-    pre.innerHTML=grid.map(function(r){return r.join('');}).join('\n');
-    return alive;
-  }
-
-  function frame(now){
-    var elapsed=(now-t0)/1000;
-    if(phase==='beat'){
-      renderBeat();
-      if(elapsed>5){
-        // рассыпаем сердце
-        var cells=[];
-        for(var j=0;j<H;j++){
-          for(var i=0;i<W;i++){
-            cells.push({i:i,j:j,ch:chars.charAt(Math.floor(Math.random()*(chars.length-1))+1),col:'rgb(180,60,60)'});
-          }
-        }
-        particles=cells.map(function(c){
-          var ml=50+Math.random()*50;
-          return {x:c.i,y:c.j,vx:(Math.random()-0.5)*0.5,vy:-(Math.random()*0.4),ch:c.ch,col:c.col,life:ml,maxLife:ml,dead:false};
-        });
-        phase='fall';
-      }
-    }else if(phase==='fall'){
-      var alive=renderFall();
-      if(alive===0){
-        phase='done';
-        document.getElementById('screen-ascii').style.opacity='0';
-        setTimeout(function(){
-          document.getElementById('bg').style.background='linear-gradient(135deg,#6b5b8a,#9b8ab8)';
-          showScreen('screen-kpop');
-          loadKpop();
-        },1200);
-      }
-    }
-    if(phase!=='done')heartRaf=requestAnimationFrame(frame);
-  }
-  heartRaf=requestAnimationFrame(frame);
-}
-function stopHeart(){if(heartRaf){cancelAnimationFrame(heartRaf);heartRaf=null;}}
-
-document.getElementById('to-ascii').addEventListener('click',function(){
-  document.getElementById('bg').style.background='#000';
-  showScreen('screen-ascii');
-  startHeart();
-});
 
 var kpopData=[
   {artist:"BLACKPINK",song:"Lovesick Girls",img:"images/kpop1.jpg",audio:"audio/kpop1.mp3"},
