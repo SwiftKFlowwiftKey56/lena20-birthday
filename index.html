@@ -328,7 +328,6 @@ function startHeart(){
   var H=mobile?20:25;
   var chars=" .:-=+*#%@";
   
-  // Звёзды на фоне
   var stars=[];
   for(var s=0;s<30;s++){
     stars.push({x:Math.floor(Math.random()*W),y:Math.floor(Math.random()*H)});
@@ -336,13 +335,11 @@ function startHeart(){
   
   var rot=0;
   
-  // Правильное уравнение сердца Таубина
   function heartF(x,y,z){
     var a=x*x+y*y+z*z-1;
     return a*a*a-x*x*y*y*y-z*z*y*y*y/10;
   }
   
-  // Направление света (нормализованное)
   var Lx=0.3, Ly=0.5, Lz=-0.8;
   var Ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz);
   Lx/=Ll; Ly/=Ll; Lz/=Ll;
@@ -350,13 +347,12 @@ function startHeart(){
   function frame(){
     rot+=0.03;
     var ca=Math.cos(rot), sa=Math.sin(rot);
-    var pulse=1+0.05*Math.sin(rot*4); // пульсация
+    var pulse=1+0.05*Math.sin(rot*4);
     
     var rows=[];
     for(var j=0;j<H;j++){
       var line="";
       for(var i=0;i<W;i++){
-        // Проверяем, звезда ли это
         var isStar=false;
         for(var q=0;q<stars.length;q++){
           if(stars[q].x===i&&stars[q].y===j){isStar=true;break;}
@@ -367,33 +363,27 @@ function startHeart(){
           continue;
         }
         
-        // Направление луча из камеры через пиксель
         var fx=(i-W/2)/(W/2)*1.2;
         var fy=(H/2-j)/(H/2)*1.0;
         var fz=1.0;
         
-        // Нормализуем
         var fl=Math.sqrt(fx*fx+fy*fy+fz*fz);
         fx/=fl; fy/=fl; fz/=fl;
         
-        // Камера на расстоянии 2.5
         var ox=0, oy=0, oz=-2.5;
         var hit=false;
         var hx=0, hy=0, hz=0;
         
-        // Raymarching
         var t=0;
         for(var step=0;step<100;step++){
           var px=ox+fx*t;
           var py=oy+fy*t;
           var pz=oz+fz*t;
           
-          // Вращаем точку обратно (убираем вращение сердца)
           var rx=px*ca+pz*sa;
           var rz=-px*sa+pz*ca;
           var ry=py;
           
-          // Применяем пульсацию
           rx/=pulse; ry/=pulse; rz/=pulse;
           
           var f=heartF(rx,ry,rz);
@@ -413,7 +403,6 @@ function startHeart(){
           continue;
         }
         
-        // Вычисляем нормаль через градиент
         var e=0.01;
         var gx=heartF(hx+e,hy,hz)-heartF(hx-e,hy,hz);
         var gy=heartF(hx,hy+e,hz)-heartF(hx,hy-e,hz);
@@ -421,22 +410,18 @@ function startHeart(){
         var gl=Math.sqrt(gx*gx+gy*gy+gz*gz)||1;
         gx/=gl; gy/=gl; gz/=gl;
         
-        // Вращаем нормаль вместе с сердцем
         var nx=gx*ca-gz*sa;
         var nz=gx*sa+gz*ca;
         var ny=gy;
         
-        // Освещение
         var lum=nx*Lx+ny*Ly+nz*Lz;
         if(lum<0)lum=0;
         lum=lum*0.8+0.2;
         
-        // Выбираем символ
         var ci=Math.floor(lum*(chars.length-1));
         if(ci<1)ci=1;
         var ch=chars.charAt(ci);
         
-        // Цвет по яркости (как в видео)
         var col;
         if(lum<0.25)col='rgb(180,60,60)';
         else if(lum<0.45)col='rgb(100,100,180)';
@@ -456,6 +441,14 @@ function startHeart(){
   setTimeout(function(){document.getElementById('heart-sub').classList.add('visible');},3500);
 }
 function stopHeart(){if(heartRaf){cancelAnimationFrame(heartRaf);heartRaf=null;}}
+
+// ===== ВОТ ЭТОТ БЛОК БЫЛ ПРОПУЩЕН! =====
+document.getElementById('to-ascii').addEventListener('click',function(){
+  document.getElementById('bg').style.background='#000';
+  showScreen('screen-ascii');
+  startHeart();
+});
+// ==========================================
 
 // После сердца → K-pop
 document.getElementById('to-kpop').addEventListener('click',function(){
