@@ -330,6 +330,11 @@ document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
 });
 
 
+document.getElementById('to-ascii').addEventListener('click',function(){
+  document.getElementById('bg').style.background='linear-gradient(135deg,#6b5b8a,#9b8ab8)';
+  showScreen('screen-kpop');
+  loadKpop();
+});
 
 var kpopData=[
   {artist:"BLACKPINK",song:"Lovesick Girls",img:"images/kpop1.jpg",audio:"audio/kpop1.mp3"},
