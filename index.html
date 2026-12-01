@@ -289,7 +289,7 @@ for(var i=0;i<photos.length;i++){
   gallery.appendChild(div);
 }
 document.querySelectorAll('.reactions').forEach(function(row){row.querySelectorAll('.react-btn').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();this.classList.toggle('active');});});});
-
+  
 document.getElementById('to-clicker').addEventListener('click',function(){showScreen('screen-clicker');});
 
 var clickCount=20;
@@ -327,10 +327,10 @@ document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
 });
 
 var kpopData=[
-  {artist:"Ahof",song:"Rendezvous",img:"images/kpop1.jpg",audio:"audio/kpop1.mp3"},
-  {artist:"alphadriveone",song:"Freak Alarm",img:"images/kpop2.jpg",audio:"audio/kpop2.mp3"},
-  {artist:"Longshot",song:"Shot Callers",img:"images/kpop3.jpg",audio:"audio/kpop3.mp3"},
-  {artist:"Longshot",song:"Backest",img:"images/kpop4.jpg",audio:"audio/kpop4.mp3"}
+  {artist:"Ahof",song:"Rendezvous",img:"images/kpop1.jpg",audio:"audio/ahof-rendezvous (1).mp3"},
+  {artist:"Alpha drive one",song:"Freak Alarm",img:"images/kpop2.jpg",audio:"audio/alpha-drive-one-freak-alarm.mp3"},
+  {artist:"Lngshot",song:"Never let go",img:"images/kpop3.jpg",audio:"audio/LNGSHOT — Never Let Go (audset.ru).mp3"},
+  {artist:"Close Your Eyes",song:"Sob",img:"images/kpop3.jpg",audio:"audio/imanbek-amp-close-your-eyes-sob.mp3"}
 ];
 function loadKpop(){
   var grid=document.getElementById('kpop-grid');
