@@ -94,14 +94,17 @@ body{min-height:100vh}
 #screen-kpop .section-title{color:#fff}
 #screen-kpop .section-subtitle{color:rgba(255,255,255,.8)}
 .kpop-grid{display:flex;flex-direction:column;gap:20px;max-width:500px;margin:0 auto}
-.kpop-item{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border-radius:12px;padding:15px;display:flex;align-items:center;gap:15px;transition:transform .3s}
-.kpop-item:hover{transform:translateX(5px)}
-.kpop-item img{width:80px;height:80px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.kpop-item-info{flex:1;min-width:0}
-.kpop-item .song{font-size:1rem;font-weight:500;color:#fff;margin-bottom:4px}
-.kpop-item .artist{font-size:.85rem;opacity:.8}
-.kpop-item audio{width:100%;margin-top:8px;height:32px}
-
+.kpop-item{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border-radius:12px;padding:15px;text-align:center;transition:all .3s;border:2px solid transparent}
+.kpop-item:hover{transform:translateY(-3px)}
+.kpop-item.playing{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.25)}
+.kpop-item img{width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.kpop-item .song{font-size:1.05rem;font-weight:500;color:#fff;margin-bottom:4px}
+.kpop-item .artist{font-size:.85rem;opacity:.8;margin-bottom:12px}
+.play-btn{width:60px;height:60px;border-radius:50%;border:none;background:rgba(255,255,255,.9);color:#6b5b8a;font-size:1.5rem;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+.play-btn:hover{transform:scale(1.1);background:#fff}
+.play-btn:active{transform:scale(.95)}
+.play-btn.active{background:#ff3b5c;color:#fff}
+  
 /* ЛАЙТБОКС */
 .lightbox{display:none;position:fixed;inset:0;background:rgba(90,99,88,.95);backdrop-filter:blur(8px);z-index:100;justify-content:center;align-items:center;padding:20px}
 .lightbox.active{display:flex}
@@ -328,19 +331,66 @@ document.querySelectorAll('.tiktok-video').forEach(function(videoEl){
 });
 
 var kpopData=[
-  {artist:"Ahof",song:"Rendezvous",img:"images/kpop1.jpg",audio:"audio/ahof-rendezvous (1).mp3"},
-  {artist:"Alpha drive one",song:"Freak Alarm",img:"images/kpop2.jpg",audio:"audio/alpha-drive-one-freak-alarm.mp3"},
-  {artist:"Lngshot",song:"Never let go",img:"images/kpop3.jpg",audio:"audio/lngshot-never-let-go.mp3"},
-  {artist:"Close Your Eyes",song:"SOB",img:"images/kpop4.jpg",audio:"audio/imanbek-amp-close-your-eyes-sob.mp3"}
+  {artist:"Ahof",song:"Rendezvous",img:"images/kpop1.jpg",audio:"audio/kpop1.mp3"},
+  {artist:"alphadriveone",song:"Freak Alarm",img:"images/kpop2.jpg",audio:"audio/kpop2.mp3"},
+  {artist:"Longshot",song:"Shot Callers",img:"images/kpop3.jpg",audio:"audio/kpop3.mp3"},
+  {artist:"Longshot",song:"Backest",img:"images/kpop4.jpg",audio:"audio/kpop4.mp3"}
 ];
+var currentAudio=null;
+var currentPlayBtn=null;
+
 function loadKpop(){
   var grid=document.getElementById('kpop-grid');
   grid.innerHTML='';
-  kpopData.forEach(function(k){
+  kpopData.forEach(function(k,idx){
     var div=document.createElement('div');
     div.className='kpop-item';
-    div.innerHTML='<img src="'+k.img+'" alt="'+k.artist+'"><div class="song">'+k.song+'</div><div class="artist">'+k.artist+'</div><audio controls src="'+k.audio+'"></audio>';
+    div.innerHTML='<img src="'+k.img+'" alt="'+k.artist+'"><div class="song">'+k.song+'</div><div class="artist">'+k.artist+'</div><button class="play-btn" data-idx="'+idx+'">▶</button>';
     grid.appendChild(div);
+  });
+  
+  // Навешиваем обработчики на кнопки
+  document.querySelectorAll('.play-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var idx=parseInt(this.getAttribute('data-idx'));
+      var track=kpopData[idx];
+      
+      // Если этот же трек уже играет — ставим на паузу
+      if(currentAudio && this.classList.contains('active')){
+        currentAudio.pause();
+        currentAudio=null;
+        this.classList.remove('active');
+        this.innerHTML='▶';
+        this.closest('.kpop-item').classList.remove('playing');
+        return;
+      }
+      
+      // Останавливаем предыдущий трек
+      if(currentAudio){
+        currentAudio.pause();
+        currentAudio=null;
+      }
+      document.querySelectorAll('.play-btn').forEach(function(b){
+        b.classList.remove('active');
+        b.innerHTML='▶';
+        b.closest('.kpop-item').classList.remove('playing');
+      });
+      
+      // Запускаем новый
+      currentAudio=new Audio(track.audio);
+      currentAudio.play().catch(function(){});
+      this.classList.add('active');
+      this.innerHTML='❚❚';
+      this.closest('.kpop-item').classList.add('playing');
+      
+      // Когда трек закончится — сбрасываем
+      currentAudio.addEventListener('ended',function(){
+        currentAudio=null;
+        btn.classList.remove('active');
+        btn.innerHTML='▶';
+        btn.closest('.kpop-item').classList.remove('playing');
+      });
+    });
   });
 }
 document.getElementById('to-kpop').addEventListener('click',function(){
@@ -348,7 +398,6 @@ document.getElementById('to-kpop').addEventListener('click',function(){
   showScreen('screen-kpop');
   loadKpop();
 });
-
 document.getElementById('lightbox-close').addEventListener('click',function(){document.getElementById('lightbox').classList.remove('active');document.getElementById('lightbox-content').innerHTML='';});
 document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this){this.classList.remove('active');document.getElementById('lightbox-content').innerHTML='';}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lightbox').classList.remove('active');document.getElementById('lightbox-content').innerHTML='';}});
